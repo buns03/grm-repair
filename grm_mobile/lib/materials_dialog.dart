@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'models.dart';
 import 'util.dart';
 import 'widgets.dart';
+import 'theme.dart';
 
 class MaterialsDialog extends StatefulWidget {
   final Repair repair;

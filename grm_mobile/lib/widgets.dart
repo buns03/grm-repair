@@ -9,20 +9,19 @@ class Logo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.28),
+      borderRadius: BorderRadius.circular(size * 0.22),
       child: Image.asset(
         'assets/grm-logo.png',
         width: size,
         height: size,
-        fit: BoxFit.contain,
+        fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Container(
           width: size,
           height: size,
-          color: kBlue,
+          color: kNavy,
           alignment: Alignment.center,
           child: Text('GRM',
-              style: TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w900, fontSize: size * 0.34)),
+              style: TextStyle(color: kGold, fontWeight: FontWeight.w900, fontSize: size * 0.34)),
         ),
       ),
     );
@@ -60,9 +59,9 @@ class PillChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? kBlue : Colors.white,
-      shape: StadiumBorder(side: BorderSide(color: selected ? kBlue : kLine)),
+        return Material(
+      color: selected ? kNavy : Colors.white,
+      shape: StadiumBorder(side: BorderSide(color: selected ? kNavy : kLine)),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
@@ -76,7 +75,7 @@ class PillChip extends StatelessWidget {
               const SizedBox(width: 8),
               Text('$count',
                   style: TextStyle(
-                      color: selected ? kYellow : kBlue, fontWeight: FontWeight.w800, fontSize: 13)),
+                      color: selected ? kGold : kBronze, fontWeight: FontWeight.w800, fontSize: 13)),
             ],
           ]),
         ),
@@ -117,7 +116,7 @@ Future<bool> confirmDialog(BuildContext context,
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
         FilledButton(
-          style: danger ? FilledButton.styleFrom(backgroundColor: kBad) : null,
+          style: danger ? FilledButton.styleFrom(backgroundColor: kBad, foregroundColor: Colors.white) : null,
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmText),
         ),
@@ -199,7 +198,7 @@ class BarList extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Stack(children: [
-                      Container(color: const Color(0xFFE9EFF9)),
+                      Container(color: const Color(0xFFEFE9DA)),
                       FractionallySizedBox(
                         alignment: Alignment.centerLeft,
                         widthFactor: (i.value / max).clamp(0.0, 1.0).toDouble(),

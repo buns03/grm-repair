@@ -87,7 +87,7 @@ class _RepairActionsState extends State<RepairActions> {
           Row(children: [
             Expanded(
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: kOk),
+                style: FilledButton.styleFrom(backgroundColor: kOk, foregroundColor: Colors.white),
                 onPressed: _busy
                     ? null
                     : () => showDialog<void>(
@@ -104,7 +104,7 @@ class _RepairActionsState extends State<RepairActions> {
             const SizedBox(width: 8),
             Expanded(
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: kBad),
+                style: FilledButton.styleFrom(backgroundColor: kBad, foregroundColor: Colors.white),
                 onPressed: _busy
                     ? null
                     : () => _go(() => finishRepair(r.id, me, false),

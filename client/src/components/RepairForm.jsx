@@ -52,14 +52,17 @@ export default function RepairForm({ onClose }) {
     setSearching(true);
     setLookupMsg("");
     try {
-      const { results: found } = await api(`/api/lookup?q=${encodeURIComponent(q)}`);
+      const data = await api(`/api/lookup?q=${encodeURIComponent(q)}`);
+      const found = Array.isArray(data.results) ? data.results : [];
       if (id !== reqId.current) return;
       if (found.length === 1 && isDigits(q)) {
         pick(found[0]); // an account number matched exactly one customer
       } else {
         setResults(found);
         if (!found.length) {
-          setLookupMsg("No customer found. Check the details or switch to Manual.");
+          setLookupMsg(
+            "No customer found. Check the details or switch to Manual.",
+          );
         }
       }
     } catch (err) {
@@ -100,7 +103,12 @@ export default function RepairForm({ onClose }) {
       return;
     }
     const p = parseRepairText(value);
-    setF({ name: p.name, accountNumber: p.accountNumber, phone: p.phone, address: p.address });
+    setF({
+      name: p.name,
+      accountNumber: p.accountNumber,
+      phone: p.phone,
+      address: p.address,
+    });
     const m = matchConcern(p.concern);
     setChoice(m.choice);
     setOther(m.other);
@@ -180,23 +188,37 @@ export default function RepairForm({ onClose }) {
     save(false);
   }
 
-  const hasOpen = dupes?.some((d) => d.status === "pending" || d.status === "in_progress");
+  const hasOpen = dupes?.some(
+    (d) => d.status === "pending" || d.status === "in_progress",
+  );
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <form className="modal wide" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+      <form
+        className="modal wide"
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={submit}
+      >
         <div className="modal-head">
           <h3>New repair</h3>
-          <button type="button" className="icon-btn dark" onClick={onClose}><X size={20} /></button>
+          <button type="button" className="icon-btn dark" onClick={onClose}>
+            <X size={20} />
+          </button>
         </div>
 
         <div className="scope mode-switch">
-          <button type="button" className={`scope-btn ${mode === "auto" ? "active" : ""}`}
-            onClick={() => switchMode("auto")}>
+          <button
+            type="button"
+            className={`scope-btn ${mode === "auto" ? "active" : ""}`}
+            onClick={() => switchMode("auto")}
+          >
             Auto
           </button>
-          <button type="button" className={`scope-btn ${mode === "manual" ? "active" : ""}`}
-            onClick={() => switchMode("manual")}>
+          <button
+            type="button"
+            className={`scope-btn ${mode === "manual" ? "active" : ""}`}
+            onClick={() => switchMode("manual")}
+          >
             Manual
           </button>
         </div>
@@ -204,32 +226,51 @@ export default function RepairForm({ onClose }) {
         {mode === "auto" ? (
           <>
             <p className="muted small">
-              Type an account number or an account name. The rest fills in from the customer portal.
+              Type an account number or an account name. The rest fills in from
+              the customer portal.
             </p>
 
             <div className="two-col">
               <div>
                 <label>Account number</label>
-                <input value={f.accountNumber} inputMode="numeric" autoFocus
-                  onChange={(e) => onSearchInput("accountNumber", e.target.value)} />
+                <input
+                  value={f.accountNumber}
+                  inputMode="numeric"
+                  autoFocus
+                  onChange={(e) =>
+                    onSearchInput("accountNumber", e.target.value)
+                  }
+                />
               </div>
               <div>
                 <label>Account name</label>
-                <input value={f.name}
-                  onChange={(e) => onSearchInput("name", e.target.value)} />
+                <input
+                  value={f.name}
+                  onChange={(e) => onSearchInput("name", e.target.value)}
+                />
               </div>
             </div>
 
             {searching && <p className="muted small">Searching the portal…</p>}
-            {lookupMsg && <p className="note help-ask" style={{ marginTop: 10 }}>{lookupMsg}</p>}
+            {lookupMsg && (
+              <p className="note help-ask" style={{ marginTop: 10 }}>
+                {lookupMsg}
+              </p>
+            )}
 
             {results.length > 0 && (
               <ul className="lookup-list">
                 {results.map((c, i) => (
                   <li key={`${c.source}-${c.accountNumber}-${i}`}>
-                    <button type="button" className="lookup-item" onClick={() => pick(c)}>
+                    <button
+                      type="button"
+                      className="lookup-item"
+                      onClick={() => pick(c)}
+                    >
                       <strong>{c.name}</strong>
-                      <span className="small muted">{c.accountNumber} · {c.source}</span>
+                      <span className="small muted">
+                        {c.accountNumber} · {c.source}
+                      </span>
                       <span className="small muted">{c.address}</span>
                     </button>
                   </li>
@@ -242,7 +283,11 @@ export default function RepairForm({ onClose }) {
             <div className="two-col">
               <div>
                 <label>Phone number</label>
-                <input value={f.phone} onChange={set("phone")} inputMode="tel" />
+                <input
+                  value={f.phone}
+                  onChange={set("phone")}
+                  inputMode="tel"
+                />
               </div>
               <div>
                 <label>Address</label>
@@ -255,11 +300,15 @@ export default function RepairForm({ onClose }) {
             <label>Paste customer details</label>
             <textarea
               className="paste-box"
-              placeholder={"Account Name\nPhone Number\nAccount Number\nAddress"}
+              placeholder={
+                "Account Name\nPhone Number\nAccount Number\nAddress"
+              }
               value={raw}
               onChange={(e) => handlePaste(e.target.value)}
             />
-            <p className="muted small">The fields below fill in automatically. Check them before saving.</p>
+            <p className="muted small">
+              The fields below fill in automatically. Check them before saving.
+            </p>
 
             <label>Name</label>
             <input value={f.name} onChange={set("name")} />
@@ -267,11 +316,19 @@ export default function RepairForm({ onClose }) {
             <div className="two-col">
               <div>
                 <label>Account number</label>
-                <input value={f.accountNumber} onChange={set("accountNumber")} inputMode="numeric" />
+                <input
+                  value={f.accountNumber}
+                  onChange={set("accountNumber")}
+                  inputMode="numeric"
+                />
               </div>
               <div>
                 <label>Phone number</label>
-                <input value={f.phone} onChange={set("phone")} inputMode="tel" />
+                <input
+                  value={f.phone}
+                  onChange={set("phone")}
+                  inputMode="tel"
+                />
               </div>
             </div>
 
@@ -283,16 +340,24 @@ export default function RepairForm({ onClose }) {
         <label>Concern</label>
         <div className="concern-chips">
           {CONCERNS.map((c) => (
-            <button type="button" key={c}
+            <button
+              type="button"
+              key={c}
               className={`concern-chip ${choice === c ? "active" : ""}`}
-              onClick={() => setChoice(c)}>
+              onClick={() => setChoice(c)}
+            >
               {c}
             </button>
           ))}
         </div>
         {choice === "OTHERS" && (
-          <textarea rows={2} style={{ marginTop: 10 }} placeholder="Type the concern"
-            value={other} onChange={(e) => setOther(e.target.value)} />
+          <textarea
+            rows={2}
+            style={{ marginTop: 10 }}
+            placeholder="Type the concern"
+            value={other}
+            onChange={(e) => setOther(e.target.value)}
+          />
         )}
 
         {error && <div className="error">{error}</div>}
@@ -300,7 +365,8 @@ export default function RepairForm({ onClose }) {
         {dupes && (
           <div className="dupe-warning">
             <div className="dupe-title">
-              <AlertTriangle size={18} /> This customer may already have a repair
+              <AlertTriangle size={18} /> This customer may already have a
+              repair
             </div>
             <p className="small">
               {hasOpen
@@ -311,9 +377,12 @@ export default function RepairForm({ onClose }) {
               {dupes.slice(0, 5).map((d) => (
                 <li key={d.id}>
                   <strong>{d.name}</strong>{" "}
-                  <span className={`badge ${STATUS[d.status]?.cls}`}>{STATUS[d.status]?.label}</span>
+                  <span className={`badge ${STATUS[d.status]?.cls}`}>
+                    {STATUS[d.status]?.label}
+                  </span>
                   <div className="small muted clamp">
-                    Same {d.reasons.join(" and ")} · {formatDate(d.createdAt)} · {d.concern}
+                    Same {d.reasons.join(" and ")} · {formatDate(d.createdAt)} ·{" "}
+                    {d.concern}
                   </div>
                 </li>
               ))}
@@ -327,16 +396,27 @@ export default function RepairForm({ onClose }) {
         <div className="modal-actions">
           {dupes ? (
             <>
-              <button type="button" className="btn" onClick={() => setDupes(null)}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setDupes(null)}
+              >
                 Go back and edit
               </button>
-              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => save(true)}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={busy}
+                onClick={() => save(true)}
+              >
                 {busy ? "Saving…" : "Add anyway"}
               </button>
             </>
           ) : (
             <>
-              <button type="button" className="btn" onClick={onClose}>Cancel</button>
+              <button type="button" className="btn" onClick={onClose}>
+                Cancel
+              </button>
               <button className="btn btn-primary" disabled={busy}>
                 {busy ? "Checking…" : "Add repair"}
               </button>

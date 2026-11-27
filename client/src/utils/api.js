@@ -27,7 +27,12 @@ export async function api(path, { method = "GET", body } = {}) {
     throw new Error("Cannot reach the server. Is it running?");
   }
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Request failed");
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.error || "Request failed");
+  if (data === null) {
+    throw new Error(
+      "The server sent an unexpected response. Check that the API is reachable.",
+    );
+  }
   return data;
 }

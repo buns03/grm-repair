@@ -1,30 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-const kBlue = Color(0xFF2563EB);
-const kBlueDark = Color(0xFF1D4ED8);
-const kBlueSoft = Color(0xFFEEF4FF);
-const kNavy = Color(0xFF0C2150);
-const kYellow = Color(0xFFF5B00A);
-const kYellowSoft = Color(0xFFFFF4D1);
-const kOk = Color(0xFF12A36B);
-const kBad = Color(0xFFDC2626); // delete / errors only
-const kInk = Color(0xFF0F1B36);
-const kMuted = Color(0xFF6B7A99);
-const kLine = Color(0xFFE2E9F5);
-const kBg = Color(0xFFF3F6FC);
+// ===== Brand palette (from the logo) =====
+const kGold = Color(0xFFC9A227);
+const kGoldDark = Color(0xFFA8851A);
+const kBronze = Color(0xFF8B6B3E);
 
-// Old name kept so the screens you didn't change turn blue automatically.
+// ===== Old names, now remapped (do NOT delete) =====
+const kBlue = kGold;
+const kBlueDark = kGoldDark;
+const kBlueSoft = Color(0xFFFAF6E6);
+const kNavy = Color(0xFF14110D); // soft black
+const kYellow = kGold;
+const kYellowSoft = Color(0xFFFBF6E3);
+
+// ===== Other purposes =====
+const kInfo = Color(0xFF2F6FDB); // in progress
+const kOk = Color(0xFF12A36B); // success
+const kBad = Color(0xFFDC2626); // failed / delete / errors
+
+const kInk = Color(0xFF1A1611);
+const kMuted = Color(0xFF7A6F5D);
+const kLine = Color(0xFFE6E0D2);
+const kBg = Color(0xFFF5F5F5);
+
+// Old name kept so the screens you didn't change follow the brand color.
 const kOrange = kBlue;
 
 const softShadow = [
-  BoxShadow(color: Color(0x120C2150), blurRadius: 20, offset: Offset(0, 8)),
+  BoxShadow(color: Color(0x1214110D), blurRadius: 20, offset: Offset(0, 8)),
 ];
 
 ThemeData buildTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: kBlue).copyWith(
-    primary: kBlue,
-    onPrimary: Colors.white,
-    secondary: kYellow,
+  final scheme = ColorScheme.fromSeed(seedColor: kGold).copyWith(
+    primary: kGold,
+    onPrimary: kNavy, // dark text on gold buttons
+    secondary: kBronze,
     surface: Colors.white,
   );
   final r14 = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
@@ -38,12 +49,13 @@ ThemeData buildTheme() {
     colorScheme: scheme,
     scaffoldBackgroundColor: kBg,
     appBarTheme: const AppBarTheme(
-      backgroundColor: kBg,
-      foregroundColor: kInk,
+      backgroundColor: kNavy,
+      foregroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
     ),
     inputDecorationTheme: InputDecorationTheme(
       isDense: true,
@@ -52,7 +64,7 @@ ThemeData buildTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       border: border(kLine),
       enabledBorder: border(kLine),
-      focusedBorder: border(kBlue, 1.6),
+      focusedBorder: border(kGold, 1.6),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -73,6 +85,7 @@ ThemeData buildTheme() {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         shape: r14,
+        foregroundColor: kBronze,
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
     ),
@@ -80,7 +93,7 @@ ThemeData buildTheme() {
       shape: const StadiumBorder(),
       side: const BorderSide(color: kLine),
       backgroundColor: Colors.white,
-      selectedColor: kBlue.withOpacity(0.14),
+      selectedColor: kGold.withOpacity(0.25),
       showCheckmark: false,
       labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: kInk),
     ),
@@ -90,12 +103,12 @@ ThemeData buildTheme() {
       elevation: 12,
       shadowColor: kNavy.withOpacity(0.25),
       height: 68,
-      indicatorColor: kBlue.withOpacity(0.14),
+      indicatorColor: kGold.withOpacity(0.3),
       labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: kBlue,
-      foregroundColor: Colors.white,
+      backgroundColor: kGold,
+      foregroundColor: kNavy,
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),

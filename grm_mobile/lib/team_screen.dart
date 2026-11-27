@@ -53,7 +53,7 @@ class TeamScreen extends StatelessWidget {
                   CircleAvatar(
                       backgroundColor: kOrange,
                       child: Text(m.name.isEmpty ? '?' : m.name[0].toUpperCase(),
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800))),
+                          style: const TextStyle(color: kNavy, fontWeight: FontWeight.w800))),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

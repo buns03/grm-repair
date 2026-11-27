@@ -43,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF081634), Color(0xFF123273)],
+            colors: [Color(0xFF0E0C09), Color(0xFF2B241A)],
           ),
         ),
         child: SafeArea(
@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
                   const SizedBox(height: 6),
                   const Text('Every repair, tracked from the first call to the fix.',
-                      textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFB6C4E4), fontSize: 13.5)),
+                      textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFCFC4AD), fontSize: 13.5)),
                   const SizedBox(height: 28),
                   Container(
                     padding: const EdgeInsets.all(24),
@@ -108,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ? const SizedBox(
                                   width: 22,
                                   height: 22,
-                                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
+                                  child: CircularProgressIndicator(strokeWidth: 2.5, color: kNavy))
                               : const Text('Sign in'),
                         ),
                       ),

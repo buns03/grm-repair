@@ -105,7 +105,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Wrap(spacing: 12, runSpacing: 12, children: [
               _stat('Repairs reported', '${created.length}', 'New repairs added', Icons.assignment_outlined, kBlue, w),
               _stat('Successful', '$ok', 'Fixed and closed', Icons.check_circle_outline, kOk, w),
-              _stat('Failed attempts', '$failed', 'Sent back to pending', Icons.replay, kYellow, w),
+              _stat('Failed attempts', '$failed', 'Sent back to pending', Icons.replay, kBad, w),
               _stat('Success rate', rate, 'Out of all finished', Icons.percent, kNavy, w),
               _stat('Open right now', '$open', 'Pending or in progress', Icons.schedule, kBlue, w),
             ]),
@@ -126,7 +126,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 : DonutChart(
                     centerValue: rate,
                     centerLabel: 'success rate',
-                    parts: [(kOk, 'Successful', ok), (kYellow, 'Failed', failed)],
+                    parts: [(kOk, 'Successful', ok), (kBad, 'Failed', failed)],
                   ),
             note: 'A failed repair returns to pending for the next day, so one repair can fail more than once.',
           ),
@@ -136,7 +136,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             finished == 0
                 ? _empty('No repairs were finished in this period.')
                 : StackedColumns(data: tr),
-            legend: const Legend([(kOk, 'Successful'), (kYellow, 'Failed')]),
+            legend: const Legend([(kOk, 'Successful'), (kBad, 'Failed')]),
           ),
           _card(
             'Repairs by concern',
@@ -156,7 +156,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       for (final m in mats)
                         _stat(m.item.label, '${m.total}${m.item.unit == 'm' ? ' m' : ''}',
                             'Used in ${m.jobs} repair${m.jobs == 1 ? '' : 's'}', Icons.inventory_2_outlined,
-                            m.item.unit == 'm' ? kYellow : kBlue, w - 16),
+                            m.item.unit == 'm' ? kBronze : kBlue, w - 16),
                     ]),
                   ]),
           ),

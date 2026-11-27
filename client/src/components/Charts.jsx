@@ -1,10 +1,10 @@
 import { PERIODS } from "../utils/analytics";
 
-export const BLUE = "#2563eb";
+export const BLUE = "#C9A227"; // now GOLD. Name kept so Dashboard.jsx still works
 export const OK_COLOR = "#12a36b"; // green
-export const BAD_COLOR = "#f5b00a"; // yellow
-const GRID = "#e2e9f5";
-const MUTE = "#6b7a99";
+export const BAD_COLOR = "#dc2626"; // red (failed)
+const GRID = "#ece6d8";
+const MUTE = "#7a6f5d";
 
 const scale = (max) => {
   const ticks = Math.min(max, 4);
@@ -122,7 +122,7 @@ export function StackedColumns({ data }) {
                 <rect x={cx - bw / 2} y={y(total)} width={bw} height={y(b.ok) - y(total)} rx="3" fill={BAD_COLOR} />
               )}
               {total > 0 && (
-                <text x={cx} y={y(total) - 5} textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f1b36">{total}</text>
+                <text x={cx} y={y(total) - 5} textAnchor="middle" fontSize="10" fontWeight="700" fill="#1a1611">{total}</text>
               )}
             </g>
             {i % every === 0 && <text x={cx} y={H - 8} textAnchor="middle" fontSize="10" fill={MUTE}>{b.label}</text>}
@@ -142,7 +142,7 @@ export function Donut({ parts, centerValue, centerLabel }) {
   return (
     <div className="donut-wrap">
       <svg className="donut-svg" viewBox="0 0 140 140" role="img" aria-label="Share of successful and failed repairs">
-        <circle cx="70" cy="70" r={R} fill="none" stroke="#e9eff9" strokeWidth="16" />
+        <circle cx="70" cy="70" r={R} fill="none" stroke="#efe9da" strokeWidth="16" />
         {total > 0 && parts.map((p, i) => {
           const len = (p.value / total) * C;
           return p.value > 0 && (
@@ -151,7 +151,7 @@ export function Donut({ parts, centerValue, centerLabel }) {
               transform="rotate(-90 70 70)" />
           );
         })}
-        <text x="70" y="70" textAnchor="middle" fontSize="26" fontWeight="800" fill="#0f1b36">{centerValue}</text>
+        <text x="70" y="70" textAnchor="middle" fontSize="26" fontWeight="800" fill="#1a1611">{centerValue}</text>
         <text x="70" y="88" textAnchor="middle" fontSize="10" fill={MUTE}>{centerLabel}</text>
       </svg>
       <div className="donut-legend">
@@ -193,7 +193,7 @@ export function BarList({ items, color }) {
 }
 
 // VERTICAL COLUMNS: quantities of different items (materials)
-export function ColumnChart({ items, colors = [BLUE, OK_COLOR, BAD_COLOR] }) {
+export function ColumnChart({ items, colors = [BLUE, "#8B6B3E", "#1a1611", "#b8b0a0"] }) {
   const W = 420, H = 260, L = 30, R = 8, T = 22, B = 34;
   const pw = W - L - R, ph = H - T - B;
   const max = Math.max(1, ...items.map((i) => i.value));
@@ -210,7 +210,7 @@ export function ColumnChart({ items, colors = [BLUE, OK_COLOR, BAD_COLOR] }) {
         return (
           <g key={it.label}>
             <rect x={cx - bw / 2} y={y(it.value)} width={bw} height={T + ph - y(it.value)} rx="5" fill={colors[i % colors.length]} />
-            <text x={cx} y={y(it.value) - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill="#0f1b36">{it.value}</text>
+            <text x={cx} y={y(it.value) - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill="#1a1611">{it.value}</text>
             <text x={cx} y={H - 12} textAnchor="middle" fontSize="10" fill={MUTE}>{it.label}</text>
           </g>
         );

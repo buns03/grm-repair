@@ -174,7 +174,7 @@ class _StackedPainter extends CustomPainter {
         c.drawRRect(
           RRect.fromRectAndCorners(Rect.fromLTWH(cx - bw / 2, base - okH - badH, bw, badH),
               topLeft: r, topRight: r),
-          Paint()..color = kYellow,
+          Paint()..color = kBad,
         );
       }
       final total = d[i].ok + d[i].failed;
@@ -248,7 +248,7 @@ class _DonutPainter extends CustomPainter {
       ..color = col
       ..style = PaintingStyle.stroke
       ..strokeWidth = sw;
-    c.drawArc(rect, 0, math.pi * 2, false, ring(const Color(0xFFE9EFF9)));
+    c.drawArc(rect, 0, math.pi * 2, false, ring(const Color(0xFFEFE9DA)));
     final total = parts.fold<int>(0, (a, p) => a + p.$3);
     if (total == 0) return;
     final shown = parts.where((p) => p.$3 > 0).length;
@@ -286,7 +286,7 @@ class _ColumnPainter extends CustomPainter {
     final maxV = items.fold<int>(1, (m, i) => math.max(m, i.value.ceil()));
     final sc = _scale(maxV);
     _grid(c, s.width, l, t, ph, sc);
-    const colors = [kBlue, kOk, kYellow];
+    const colors = [kBlue, kBronze, kNavy, Color(0xFFB8B0A0)];
     final slot = pw / items.length;
     final bw = math.min(40.0, slot * 0.6);
 

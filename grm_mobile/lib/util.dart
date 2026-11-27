@@ -49,9 +49,9 @@ const statusLabels = {
 Color statusColor(String s) {
   switch (s) {
     case 'pending':
-      return const Color(0xFFB45309);
+      return const Color(0xFF8A6A0A);
     case 'in_progress':
-      return kBlue;
+      return kInfo;
     case 'successful':
       return kOk;
     default:

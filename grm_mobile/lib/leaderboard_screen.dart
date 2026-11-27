@@ -21,7 +21,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       final done = attempts.where((a) => inPeriod(a.finishedAt, _period, now)).toList();
       final stats = techStats(done);
       final maxOk = stats.fold<int>(1, (m, t) => t.ok > m ? t.ok : m);
-      const medals = [Color(0xFFF5B301), Color(0xFF9CA3AF), Color(0xFFB4713B)];
+      const medals = [Color(0xFFC9A227), Color(0xFFB8B8B8), Color(0xFF8B6B3E)];
 
       return ListView(
         padding: const EdgeInsets.only(bottom: 24),

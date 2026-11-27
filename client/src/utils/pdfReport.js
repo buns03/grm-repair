@@ -2,14 +2,14 @@ import { jsPDF } from "jspdf";
 import { formatDuration, toInputDate } from "./format";
 
 const GREEN = [18, 163, 107];
-const YELLOW = [245, 176, 10]; // failed bars and legend
-const YELLOW_TEXT = [168, 112, 0]; // failed numbers (darker so they read on white)
-const BLUE = [37, 99, 235];
-const INK = [15, 27, 54];
-const MUTED = [107, 122, 153];
-const LINE = [226, 233, 245];
-const TRACK = [233, 239, 249];
-const HEAD_BG = [238, 244, 255];
+const YELLOW = [220, 38, 38]; // failed bars and legend (now red, gold is the brand color)
+const YELLOW_TEXT = [185, 28, 28]; // failed numbers
+const BLUE = [201, 162, 39]; // now GOLD
+const INK = [26, 22, 17];
+const MUTED = [122, 111, 93];
+const LINE = [230, 224, 210];
+const TRACK = [239, 233, 218];
+const HEAD_BG = [250, 246, 230];
 const PAGE_W = 210;
 const MARGIN = 14;
 const CONTENT_W = PAGE_W - MARGIN * 2;

@@ -1,35 +1,47 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
  
 :root {
-  --navy-950: #081634;
-  --navy-900: #0c2150;
-  --navy-800: #122c68;
-  --blue-700: #1d4ed8;
-  --blue-600: #2563eb;
-  --blue-500: #3b82f6;
-  --blue-100: #dbe8ff;
-  --blue-50: #eef4ff;
-  --yellow: #f5b00a;
-  --yellow-600: #d99a00;
-  --yellow-100: #fff2c9;
-  --yellow-50: #fffaea;
+  /* ===== Brand palette (from the logo) ===== */
+  --gold: #C9A227;
+  --gold-dark: #A8851A;
+  --bronze: #8B6B3E;
+  --offwhite: #F5F5F5;
+
+  /* ===== Other purposes ===== */
+  --info: #2f6fdb;
+  --info-100: #dfeafb;
   --green: #12a36b;
   --green-700: #0d7f53;
   --green-100: #d3f3e4;
   --green-50: #ebf9f2;
   --red: #dc2626;
   --red-50: #fdecec;
-  --ink: #0f1b36;
-  --text: #34425f;
-  --muted: #6b7a99;
-  --line: #e2e9f5;
-  --bg: #f3f6fc;
+
+  /* ===== Old names, now remapped (do NOT delete, the rest of the CSS uses them) ===== */
+  --navy-950: #14110d;   /* soft black (deepest) */
+  --navy-900: #1d1913;
+  --navy-800: #2b241a;
+  --blue-700: #A8851A;   /* gold hover */
+  --blue-600: #C9A227;   /* main gold */
+  --blue-500: #D7B849;
+  --blue-100: #F1E6BE;
+  --blue-50: #FAF6E6;
+  --yellow: #C9A227;
+  --yellow-600: #A8851A;
+  --yellow-100: #F3E7B8;
+  --yellow-50: #FBF6E3;
+
+  --ink: #1a1611;
+  --text: #4a4237;
+  --muted: #7a6f5d;
+  --line: #e6e0d2;
+  --bg: #F5F5F5;
   --card: #fff;
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgba(12, 33, 80, 0.05);
-  --shadow: 0 8px 28px rgba(12, 33, 80, 0.09);
-  --shadow-lg: 0 28px 70px rgba(8, 22, 52, 0.35);
+  --shadow-sm: 0 1px 2px rgba(20, 17, 13, 0.06);
+  --shadow: 0 8px 28px rgba(20, 17, 13, 0.1);
+  --shadow-lg: 0 28px 70px rgba(10, 8, 5, 0.4);
   --sidebar: 264px;
 }
  
@@ -380,3 +392,89 @@ label.check input { width: auto; }
 .said-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
 .said ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--ink); max-height: 200px; overflow-y: auto; }
 .said li { word-break: break-word; }
+
+/* =====================================================
+   GLERCIMOR THEME: black & gold (keep this block LAST)
+   ===================================================== */
+
+/* Focus rings */
+:focus-visible { outline: 3px solid rgba(201, 162, 39, 0.55); }
+input:focus, textarea:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.2); }
+
+/* Logo (new logo is wide, so `size` is now its height) */
+.logo-box img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.logo-box.fallback { background: linear-gradient(135deg, #dcbd4a, var(--gold-dark)); }
+@media (max-width: 1100px) and (min-width: 801px) {
+  .sidebar .logo-box { height: auto !important; width: 100%; }
+  .sidebar .logo-box img { height: auto; width: 100%; }
+}
+
+/* Buttons: dark text on gold */
+.btn-primary { color: var(--navy-950); box-shadow: 0 6px 16px rgba(201, 162, 39, 0.3); }
+
+/* Sidebar & mobile nav */
+.nav-link { color: #b9ae98; }
+.nav-link:hover { background: rgba(201, 162, 39, 0.1); color: #fff; }
+.nav-link.active { background: rgba(201, 162, 39, 0.16); color: var(--gold); }
+.nav-link.active::before { background: var(--gold); }
+.role { color: var(--gold); }
+.tab { color: #a99e88; }
+.tab.active { color: var(--gold); background: rgba(201, 162, 39, 0.12); }
+
+/* Login + support chat backgrounds */
+.auth-aside {
+  background:
+    radial-gradient(800px 460px at 0% 0%, rgba(201, 162, 39, 0.28), transparent 60%),
+    radial-gradient(600px 360px at 100% 100%, rgba(139, 107, 62, 0.3), transparent 60%),
+    var(--navy-950);
+}
+.auth-hero p, .sp-head p { color: #cfc4ad; }
+.auth-hero li { color: #efe8d6; }
+.auth-foot { color: #8f846f; }
+.sp-page {
+  background:
+    radial-gradient(800px 460px at 0% 0%, rgba(201, 162, 39, 0.22), transparent 60%),
+    radial-gradient(600px 360px at 100% 100%, rgba(139, 107, 62, 0.2), transparent 60%),
+    var(--bg);
+}
+
+/* Segmented tabs (Today/Overall, periods): black pill, gold text */
+.scope, .period-tabs { background: #ece6d6; }
+.scope-btn, .period-tab { color: #6b604d; }
+.scope-btn.active, .period-tab.active { background: var(--navy-950); color: var(--gold); }
+
+/* Filter chips */
+.chip .count { color: var(--bronze); }
+.chip.active { background: var(--navy-950); border-color: var(--navy-950); color: #fff; }
+.chip.active .count { color: var(--gold); }
+.concern-chip.active { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
+
+/* Chat bubbles */
+.mine .bubble, .sp-row.me .sp-bubble { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
+
+/* Icons */
+.meta svg, .who svg { color: var(--bronze); }
+.stat-icon { color: var(--bronze); }
+.note { border-color: #d9cfae; }
+
+/* Status badges: pending = gold, in progress = blue, success = green, failed = red */
+.st-pending { background: var(--yellow-100); color: #7a5d0a; }
+.st-progress { background: var(--info-100); color: var(--info); }
+
+/* Role badges */
+.role-admin { background: var(--navy-900); color: var(--gold); }
+.role-technician { background: #efe3d0; color: var(--bronze); }
+.role-user { background: var(--info-100); color: var(--info); }
+.avatar-sm { background: var(--blue-100); color: var(--bronze); }
+
+/* "Failed" is red now (gold is the brand color) */
+.attempt.failed { border-left-color: var(--red); }
+.stat-card.bad .stat-icon { background: var(--red-50); color: var(--red); }
+.stat-card.bad .num { color: #b91c1c; }
+
+/* Tracks & leaderboard medals: gold / silver / bronze */
+.hbar-track, .rank-track { background: #efe9da; }
+.rank-no { background: #ece6d6; }
+.rank-item.top-1 .rank-no { background: var(--gold); color: var(--navy-950); }
+.rank-item.top-2 .rank-no { background: #e3e3e3; color: #555; }
+.rank-item.top-3 .rank-no { background: #ead9bd; color: var(--bronze); }

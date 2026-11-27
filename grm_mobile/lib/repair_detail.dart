@@ -331,7 +331,7 @@ class _RepairDetailScreenState extends State<RepairDetailScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: mine ? null : Border.all(color: kLine),
               ),
-              child: Text(c.text, style: TextStyle(color: mine ? Colors.white : kInk)),
+              child: Text(c.text, style: const TextStyle(color: kInk)),
             ),
           ],
         ),

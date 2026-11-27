@@ -68,7 +68,7 @@ class _HomeShellState extends State<HomeShell> {
           for (final t in tabs)
             NavigationDestination(
               icon: Icon(t.$2, color: kMuted),
-              selectedIcon: Icon(t.$3, color: kBlue),
+              selectedIcon: Icon(t.$3, color: kNavy),
               label: t.$1,
             ),
         ],
